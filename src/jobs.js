@@ -83,7 +83,7 @@ export const jobs = [
     eligibility: 'Open to all African countries',
   },
     {
-    id: 7,
+    id: 8,
     title: 'QA Tester',
     company: 'Lagos Logic',
     category: 'Engineering',
