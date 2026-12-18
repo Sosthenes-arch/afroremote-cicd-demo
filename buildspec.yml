@@ -1,0 +1,26 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 22
+    commands:
+      - echo Installing dependencies
+      - npm ci
+  pre_build:
+    commands:
+      - echo Running tests
+      - npm test -- --run
+  build:
+    commands:
+      - echo Building the site
+      - npm run build
+
+artifacts:
+  base-directory: dist
+  files:
+    - '**/*'
+
+cache:
+  paths:
+    - '/root/.npm/**/*'
