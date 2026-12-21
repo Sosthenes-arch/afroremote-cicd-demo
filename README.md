@@ -2,6 +2,10 @@
 
 A small remote-jobs board (React + Vite) that deploys itself every time you push to `main`.
 
+## Architecture
+
+![Architecture diagram: a git push to GitHub starts CodePipeline, CodeBuild tests and builds the site, CodePipeline deploys it to a private S3 bucket and invalidates the CloudFront cache, and users reach the site over HTTPS through CloudFront with AWS WAF attached. If tests fail, nothing is deployed.](architecture.svg)
+
 ```
 GitHub (push to main)
   → CodePipeline (V2)
@@ -68,9 +72,10 @@ Do not turn on static website hosting. CloudFront will read from the bucket priv
 3. Origin type: **Amazon S3**. Choose your bucket from the list (the normal bucket, not a website endpoint).
 4. Origin access: keep the recommended setting that gives CloudFront **private access to the bucket** (Origin Access Control). Let the console update the bucket policy for you.
 5. Viewer protocol policy: **Redirect HTTP to HTTPS**.
-6. Create the distribution.
-7. Open the distribution → **General** → **Edit** → set **Default root object** to `index.html` → Save. (Skip if the wizard already asked.)
-8. Copy two things somewhere safe: the **distribution domain name** (`dxxxxxxxx.cloudfront.net`) and the **distribution ID** (starts with `E`).
+6. Web Application Firewall (WAF): choose **Enable security protections**. This puts AWS WAF in front of CloudFront, as in the diagram. On pay-as-you-go, WAF is charged separately.
+7. Create the distribution.
+8. Open the distribution → **General** → **Edit** → set **Default root object** to `index.html` → Save. (Skip if the wizard already asked.)
+9. Copy two things somewhere safe: the **distribution domain name** (`dxxxxxxxx.cloudfront.net`) and the **distribution ID** (starts with `E`).
 
 Check the bucket policy: S3 → your bucket → Permissions → Bucket policy. It should allow `cloudfront.amazonaws.com` to `s3:GetObject`, with your distribution's ARN in the condition. If it's empty, go back to the CloudFront origin settings and copy the policy it offers.
 
@@ -193,9 +198,10 @@ Fix it: change the duplicate to `id: 8`, commit, push. The pipeline goes green a
 1. CodePipeline: delete the pipeline.
 2. CodeBuild: delete the build project.
 3. CloudFront: **Disable** the distribution, wait until it shows Disabled, then **Delete**.
-4. S3: empty and delete your site bucket, and the pipeline's artifact bucket (`codepipeline-REGION-...`) if you don't use it for anything else.
-5. IAM: delete the pipeline and CodeBuild service roles created for this demo.
-6. Developer Tools → Settings → Connections: delete `afroremote-github` if you won't reuse it.
+4. WAF: in the WAF console, delete the web ACL (protection pack) created for the distribution if it's still there. It can keep costing money after the distribution is gone.
+5. S3: empty and delete your site bucket, and the pipeline's artifact bucket (`codepipeline-REGION-...`) if you don't use it for anything else.
+6. IAM: delete the pipeline and CodeBuild service roles created for this demo.
+7. Developer Tools → Settings → Connections: delete `afroremote-github` if you won't reuse it.
 
 ---
 

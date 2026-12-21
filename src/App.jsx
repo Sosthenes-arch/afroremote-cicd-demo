@@ -40,7 +40,11 @@ export default function App() {
       <header className="site-header">
         <div className="container header-inner">
           <a className="logo" href="/">
-            <span className="logo-mark">AR</span> AfroRemote <span className="demo-label">demo</span>
+            <img className="logo-mark" src="/favicon.png" alt="" width="40" height="40" />
+            <span className="logo-name">
+              AfroRemote<span className="logo-dot">.</span>
+            </span>{' '}
+            <span className="demo-label">demo</span>
           </a>
           <nav>
             <a href="#jobs">Jobs</a>
@@ -51,6 +55,7 @@ export default function App() {
 
       <section className="hero">
         <div className="container">
+          <img className="hero-logo" src="/logo.png" alt="AfroRemote logo" width="140" height="140" />
           <h1>Remote jobs open to African talent</h1>
           <p className="hero-sub">
             Hand-picked remote roles, checked for eligibility, updated every day.
