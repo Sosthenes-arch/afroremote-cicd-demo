@@ -71,4 +71,15 @@ export const jobs = [
     posted: '2026-12-12',
     eligibility: 'Open to all African countries',
   },
+    {
+    id: 7,
+    title: 'Data Analyst',
+    company: 'Savanna Insights',
+    category: 'Engineering',
+    location: 'Remote, Africa',
+    type: 'Full-time',
+    salary: '$1,500 – $2,000 / month',
+    posted: '2026-12-18',
+    eligibility: 'Open to all African countries',
+  },
 ]
