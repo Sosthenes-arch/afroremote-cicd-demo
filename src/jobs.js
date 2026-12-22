@@ -82,4 +82,15 @@ export const jobs = [
     posted: '2026-12-18',
     eligibility: 'Open to all African countries',
   },
+    {
+    id: 7,
+    title: 'QA Tester',
+    company: 'Lagos Logic',
+    category: 'Engineering',
+    location: 'Remote, Africa',
+    type: 'Contract',
+    salary: '$1,000 – $1,400 / month',
+    posted: '2026-12-18',
+    eligibility: 'Open to Nigeria, Ghana, Kenya',
+  },
 ]
