@@ -1,6 +1,6 @@
 # AfroRemote demo: CI/CD with GitHub, CodePipeline, CodeBuild, S3 and CloudFront
 
-A small remote-jobs board (React + Vite) that deploys itself every time you push to `main`.
+Afroremote.com A small remote-jobs board (React + Vite) that deploys itself every time you push to `main`.
 
 ## Architecture
 
